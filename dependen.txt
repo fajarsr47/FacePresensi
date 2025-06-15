@@ -1,0 +1,8 @@
+Django          # untuk framework django
+python-dotenv   # untuk file .env
+mysqlclient     # koneksi MySql
+opencv-python   # 
+insightface     # 
+onnxruntime     # 
+openpyxl        # Expor Excel
+bandit 	    	# Analisis Seluruh Proyek

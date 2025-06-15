@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{judulhalaman}}</title>
+    <link rel="icon" href="{% static "icons/logosmp.png" %}" type="image/icon type">
+    <link rel="stylesheet" href="{% static 'styles/base.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/' %}{{stylehalaman}}">
+</head>
+<body>
+    {% csrf_token %}
+    <div class="back">
+        <div class="topbar">
+            <div class="toplogo">
+                <img class="logo-smp-2-tarokan-2" src="{% static "icons/logosmp.png" %}" alt="">
+            </div>
+            <div class="toptitle">
+                <div class="title">{{judulhalaman}}</div>
+                <div class="smpn-2-tarokan">{{sekolah}}</div>
+            </div>
+        </div>
+        <div class="bawah">
+            <div class="sidebar">
+                <a href="{% url "daftar" %}" class="{{daftar}}">
+                    <img id="icons" src="{% static "icons/" %}{{icondaftar}}" alt="siswa">
+                    Daftar Siswa
+                </a>
+                <a href="{% url "presensi" %}" class="{{presensi}}">
+                    <img id="icons" src="{% static "icons/" %}{{iconpresensi}}" alt="presensi">
+                    Presensi Siswa
+                </a>
+                <a href="{% url "rekap" Hari %}" class="{{rekap}}">
+                    <img id="icons" src="{% static "icons/" %}{{iconrekap}}" alt="rekap">
+                    Rekap Presensi
+                </a>
+            </div>
+            <div class="isi">
+                {% block isi %}{% endblock isi %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Link ke file JavaScript eksternal -->
+    <script src="{% static "JavaScripts/" %}{{script}}" defer></script>
+</body>
+</html>

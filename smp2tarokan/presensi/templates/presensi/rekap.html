@@ -1,0 +1,37 @@
+{% extends "presensi/base.html" %}
+
+{% block isi %}
+<div class="tanggal">
+    <p>TANGGAL</p>
+    {% comment %} <a href="{% url "rekap" Hari %}">{{hariini}}</a> {% endcomment %}
+    
+    {% for tanggal in Tanggal %}
+    <a href="{% url "rekap" tanggal.tanggal %}">
+        {{tanggal.tanggal}}
+    </a>
+    {% endfor %}
+</div>
+<div class="daftarsiswa">
+    <table class="tabel-rekap">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Kelas</th>
+                <th>Tanggal</th>
+                <th>Kehadiran</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for kehadiran in kelas %}
+            <tr id="tabel-hover" onclick="window.location='{% url 'rekaphari' kehadiran.kelas dina %}';" style="cursor:pointer;">
+                <td>{{forloop.counter}}</td>
+                <td>{{kehadiran.kelas}}</td>
+                <td>{{dina}}</td>
+                <td>{{kehadiran.hadir}}/{{kehadiran.total}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock isi %}
+

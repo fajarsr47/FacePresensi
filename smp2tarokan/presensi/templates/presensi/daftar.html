@@ -1,0 +1,53 @@
+{% extends "presensi/base.html" %}
+
+{% block isi %}
+<div class="daftarsiswa">
+    <table class="tabel-daftar">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>NIPD</th>
+                <th>JK</th>
+                <th>NISN</th>
+                <th>Tempat Lahir</th>
+                <th>Tanggal Lahir</th>
+                <th>Nama Orang Tua/Wali</th>
+                <th>Kelas</th>
+                {% comment %} <th>No Wa Siswa</th> {% endcomment %}
+                <th>No Wa Ortu</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for daftar in DaftarSiswa %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{daftar.nama|upper}}</td>
+                <td>{{daftar.nipd|default:""}}</td>
+                <td>{{daftar.jk}}</td>
+                <td>{{daftar.nisn}}</td>
+                <td>{{daftar.tempat_lahir}}</td>
+                <td>{{daftar.tanggal_lahir|date:"d/m/Y"}}</td>
+                {% comment %} <td>{{daftar.nama_ayah}}</td>
+                <td>{{daftar.nama_ibu}}</td>
+                <td>{{daftar.nama_wali}}</td> {% endcomment %}
+                <td>
+                    {% if daftar.nama_wali %}
+                        {{ daftar.nama_wali|upper }}
+                    {% elif daftar.nama_ayah %}
+                        {{ daftar.nama_ayah|upper }}
+                    {% else %}
+                        {{ daftar.nama_ibu|upper }}
+                    {% endif %}
+                </td>
+                <td>{{daftar.kelas}}</td>
+                {% comment %} <td>{{daftar.no_siswa|default:""}}</td> {% endcomment %}
+                <td>{{daftar.no_ortu|default:""}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+  </div>
+  
+{% endblock isi %}
+

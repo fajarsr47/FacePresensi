@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{judulhalaman}}</title>
+    <link rel="icon" href="{% static "icons/logosmp.png" %}" type="image/icon type">
+    <link rel="stylesheet" href="{% static 'styles/base.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/' %}{{stylehalaman}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    {% csrf_token %}
+    <div class="back">
+
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="toplogo">
+                    <img class="logo-smp-2-tarokan-2" src="{% static "icons/logosmp.png" %}" alt="Logo SMPN 2 Tarokan">
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="{% url "daftar" %}" class="{{daftar}}">
+                        <img id="icons" src="{% static "icons/" %}{{icondaftar}}" alt="siswa">
+                        <span class="nav-text">Daftar Siswa</span>
+                    </a>
+                    <a href="{% url "presensi" %}" class="{{presensi}}">
+                        <img id="icons" src="{% static "icons/" %}{{iconpresensi}}" alt="presensi">
+                        <span class="nav-text">Presensi Siswa</span>
+                    </a>
+                    {% comment %} <a href="{% url "rekap" Hari %}" class="{{rekap}}">
+                        <img id="icons" src="{% static "icons/" %}{{iconrekap}}" alt="rekap">
+                        <span class="nav-text">Rekap Presensi</span>
+                    </a> {% endcomment %}
+                    <a href="{% url 'rekap_presensi_rentang' %}" class="{{rekap}}">
+                        <img id="icons" src="{% static "icons/" %}{{iconrekap}}" alt="rekap">
+                        <span class="nav-text">Rekap Presensi</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="sidebar-toggle-area">
+                <button id="toggleSidebarDesktopBtn" class="toggle-sidebar-btn-desktop">
+                    <i class="fas fa-chevron-left"></i>
+                    <span class="nav-text">Ciutkan</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="samping" id="mainContent">
+            <div class="topbar">
+                <div class="toptitle">
+                    <img src="{% static "icons/logosmp.png" %}" alt="Logo" class="topbar-mobile-logo">
+                    <div class="title-text-container"> <div class="title">{{judulhalaman}}</div>
+                        <div class="smpn-2-tarokan">{{sekolah}}</div>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button id="mobileMenuBtn" class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="isi">
+                {% block isi %}{% endblock isi %}
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-dropdown-menu" id="mobileDropdown">
+        <a href="{% url "daftar" %}" class="{{daftar}}">Daftar Siswa</a>
+        <a href="{% url "presensi" %}" class="{{presensi}}">Presensi Siswa</a>
+        <a href="{% url 'rekap_presensi_rentang' %}" class="{{rekap}}">Rekap Presensi</a>
+    </div>
+
+    <script src="{% static "JavaScripts/main.js" %}" defer></script>
+    <script src="{% static "JavaScripts/" %}{{script}}" defer></script>
+    {% block extra_js %}{% endblock extra_js %}
+</body>
+</html>

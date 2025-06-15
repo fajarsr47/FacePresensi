@@ -1,0 +1,4 @@
+/.venv/
+.env
+ngrok.exe
+testsaung.py

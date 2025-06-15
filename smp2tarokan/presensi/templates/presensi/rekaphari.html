@@ -1,0 +1,47 @@
+{% extends "presensi/base.html" %}
+
+{% block isi %}
+<div class="daftarsiswa">
+    <table class="tabel-daftar">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>NISN</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Orang Tua/Wali</th>
+                <th>Nomor</th>
+                <th>Status Kehadiran</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for presensi in Presensi %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{presensi.siswa.nisn}}</td>
+                <td>{{presensi.siswa.nama}}</td>
+                <td>{{presensi.siswa.kelas.kelas}}</td>
+                <td>
+                    {% if presensi.siswa.nama_wali %}
+                        {{ presensi.siswa.nama_wali|upper }}
+                    {% elif presensi.siswa.nama_ayah %}
+                        {{ presensi.siswa.nama_ayah|upper }}
+                    {% else %}
+                        {{ presensi.siswa.nama_ibu|upper }}
+                    {% endif %}
+                </td>
+                <td>{{presensi.siswa.no_ortu|default:""}}</td>
+                {% if presensi.status %}
+                <td>{{presensi.status|yesno:"Hadir,Tidak Hadir"}}</td>
+                {% else %}
+                <td style="color: red;">{{presensi.status|yesno:"Hadir,Tidak Hadir"}}</td>
+                {% endif %}
+                {% comment %} <td>{{presensi.status|yesno:"Hadir,Tidak Hadir"}}</td> {% endcomment %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+  </div>
+  
+{% endblock isi %}
+

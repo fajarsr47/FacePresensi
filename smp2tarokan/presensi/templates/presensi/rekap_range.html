@@ -1,0 +1,111 @@
+{% extends "presensi/base.html" %} {% load static %}
+
+{% comment %} {% block title %}Rekap Presensi Siswa Rentang Tanggal{% endblock %} {% endcomment %}
+
+{% block isi %} 
+    <div class="inti">
+        <div class="kategori">
+            <form method="GET" action="{% url 'rekap_presensi_rentang' %}" id="filterForm" class="range">
+                <div class="filter">
+                    <label for="kategori_filter">Filter:</label>
+                    <select name="kategori" id="kategori_filter" >
+                        <option value="semua" {% if request.GET.kategori == 'semua' or not request.GET.kategori %}selected{% endif %}>Semua Siswa</option>
+                        <option value="tingkatan" {% if request.GET.kategori == 'tingkatan' %}selected{% endif %}>Per Tingkatan</option>
+                        <option value="kelas" {% if request.GET.kategori == 'kelas' %}selected{% endif %}>Per Kelas</option>
+                    </select>
+                </div>
+                <div class="filter">
+                    <label for="detail_filter" id="detail_filter_label" class="filter-dalam">Pilihan Detail:</label>
+                    <select name="detail" id="detail_filter" >
+                    </select>
+                </div>
+    
+                <div class="filter">
+                    <label for="tanggal_mulai">Mulai:</label>
+                    <input type="date" name="tanggal_mulai" id="tanggal_mulai"  value="{{ request.GET.tanggal_mulai }}" required>
+                </div>
+    
+                <div class="filter">
+                    <label for="tanggal_akhir">Akhir:</label>
+                    <input type="date" name="tanggal_akhir" id="tanggal_akhir"  value="{{ request.GET.tanggal_akhir }}" required>
+                </div>
+    
+                <div class="col-lg-2 mt-3 mt-lg-0">
+                    <button type="submit" class="btn btn-primary btn-sm w-100">
+                        <i class="fas fa-search me-1"></i> Tampilkan
+                    </button>
+                </div>
+            </form>
+            <div class="export">
+                {% if rekap_data %}
+                <a href="?{{ request.GET.urlencode }}&export=excel" class="btn btn-success btn-sm">
+                    <i class="fas fa-file-excel me-1"></i> Export ke Excel 
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="daftarsiswa">
+            <table class="tabel-daftar">
+                <thead>
+                    <tr>
+                        <th class="text-center">No</th>
+                        <th class="text-center">NISN</th>
+                        <th class="text-center">Nama Siswa</th>
+                        <th class="text-center">Kelas</th>
+                        <th class="text-center">Rentang Hari</th>
+                        <th class="text-center">Hadir</th>
+                        <th class="text-center">Tidak Hadir</th>
+                        <th class="text-center">Hari Efiktif Siswa</th>
+                        <th class="text-center">Persentase</th>
+                        {% comment %} <th>No Wa Siswa</th> {% endcomment %}
+                        {% comment %} <th>No Wa Ortu</th> {% endcomment %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in rekap_data %}
+                        <tr>
+                            <td class="text-center">{{ forloop.counter }}</td>
+                            <td class="text-center">{{ item.siswa__nisn }}</td> 
+                            <td>{{ item.siswa__nama }}</td>
+                            <td class="text-center">{{ item.siswa__kelas__kelas }}</td>
+                            <td class="text-center">{{ item.total_hari_kalender }}</td>
+                            <td class="text-center">{{ item.hadir_count }}</td>
+                            <td class="text-center">{{ item.tidak_hadir_count }}</td>
+                            <td class="text-center">{{ item.total_hari_efektif }}</td>
+                            <td class="text-center">
+                                {% if item.total_hari_efektif > 0 %}
+                                    {{ item.persentase_hadir|floatformat:2 }}%
+                                {% else %}
+                                    <span class="text-muted">N/A</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="9" class="text-center text-muted p-4">
+                                {% if request.GET.tanggal_mulai %}
+                                    Tidak ada data presensi yang ditemukan untuk filter yang dipilih.
+                                {% else %}
+                                    Silakan pilih rentang tanggal dan filter, lalu klik "Tampilkan".
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                </tbody>
+            </table>
+          </div>
+    </div>
+{% endblock isi %}
+
+
+
+{% block extra_js %}
+
+<script id="data-kelas-options" type="application/json">
+    {{ daftar_kelas_options_json|safe }}
+</script>
+<script id="data-tingkatan-options" type="application/json">
+    {{ daftar_tingkatan_options_json|safe }}
+</script>
+
+{% endblock %}

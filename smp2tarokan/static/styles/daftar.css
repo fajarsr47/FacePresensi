@@ -1,0 +1,51 @@
+/* Konten */
+
+.daftarsiswa{
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    background: #D8ECFF;
+    padding: 0px 20px 0px 20px;
+    overflow-y: scroll;
+
+    /* scrollbar-width: none;  */
+    /* Firefox */
+    /* -ms-overflow-style: none;  */
+    /* Internet Explorer dan Edge */
+    
+  }
+
+
+  /* Chrome, Safari dan Opera */
+  .daftarsiswa::-webkit-scrollbar {
+    display: none; 
+  }
+
+
+
+  /* TABEL */
+  .tabel-daftar {
+      width: 100%;
+      border-collapse: collapse;
+      /* background-color: #e6f2ff; */
+      border-radius: 10px;
+      overflow: hidden;
+  }
+  
+  .tabel-daftar thead tr th {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid black;
+      font-weight: bold;
+      color: black;
+      position: sticky;
+      top: 0;
+      /* border-bottom: 1px solid #b3d9ff; */
+  }
+
+    .tabel-daftar tbody tr td {
+        padding: 12px;
+        text-align: left;
+        /* color: red; */ 
+        /* border-bottom: 1px solid #b3d9ff; */
+    }

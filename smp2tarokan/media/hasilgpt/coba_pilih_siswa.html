@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operasi Array Siswa</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 45%;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            cursor: pointer;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .selected {
+            background-color: #d1e7dd;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <h2>Daftar Siswa</h2>
+        <table id="tableSiswa">
+            <thead>
+                <tr>
+                    <th>Nomor Induk</th>
+                    <th>Nama Siswa</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Daftar nama siswa akan ditambahkan di sini -->
+            </tbody>
+        </table>
+    </div>
+
+    <div>
+        <h2>Nama Terpilih</h2>
+        <table id="tableTerpilih">
+            <thead>
+                <tr>
+                    <th>Nomor Induk</th>
+                    <th>Nama Siswa</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Nama terpilih akan ditambahkan di sini -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const siswa = [
+            { id: '001', nama: 'Ali' },
+            { id: '002', nama: 'Budi' },
+            { id: '003', nama: 'Citra' },
+            { id: '004', nama: 'Dewi' },
+            { id: '005', nama: 'Eko' },
+            { id: '006', nama: 'Fani' },
+            { id: '007', nama: 'Gina' },
+            { id: '008', nama: 'Hadi' }
+        ];
+        
+        const tableSiswa = document.getElementById('tableSiswa').getElementsByTagName('tbody')[0];
+        const tableTerpilih = document.getElementById('tableTerpilih').getElementsByTagName('tbody')[0];
+
+        // Menambahkan daftar siswa ke tabel
+        siswa.forEach(siswa => {
+            const row = tableSiswa.insertRow();
+            const cellId = row.insertCell(0);
+            const cellNama = row.insertCell(1);
+            cellId.textContent = siswa.id;
+            cellNama.textContent = siswa.nama;
+
+            // Menambahkan event listener untuk memilih nama
+            row.addEventListener('click', () => {
+                // Pindahkan baris ke tabel terpilih
+                const newRow = tableTerpilih.insertRow();
+                const newCellId = newRow.insertCell(0);
+                const newCellNama = newRow.insertCell(1);
+                newCellId.textContent = cellId.textContent;
+                newCellNama.textContent = cellNama.textContent;
+
+                // Menghapus baris dari tabel siswa
+                row.remove();
+            });
+        });
+    </script>
+
+</body>
+</html>

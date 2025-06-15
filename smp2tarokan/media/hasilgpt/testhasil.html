@@ -1,0 +1,108 @@
+{% extends "app_presensi/base.html" %}
+
+{% block isi %}
+<div class="kamera">
+    <div class="sementara">
+        <table class="tabel-hasil-sementara" id="tabelsiswa">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>NISN</th>
+                    <th>Nama</th>
+                    <th>Kelas</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% comment %} daftar siswa {% endcomment %}
+                {% for siswa in siswa_list %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{siswa.nisn}}</td>
+                    <td>{{siswa.nama}}</td>
+                    <td>{{siswa.kelas}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="hasilsementara">
+    <div class="sementara">
+        <table class="tabel-hasil-sementara" id="tabelterpilih">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>NISN</th>
+                    <th>Nama</th>
+                    <th>Kelas</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% comment %} hasil terpilih {% endcomment %}
+            </tbody>
+        </table>
+    </div>
+    
+    {% comment %} <button type="submit" class="lihathasil">lihat hasil</button> {% endcomment %}
+    {% comment %} <a href="{% url "testhasil" %}" class="lihathasil">Lihat Hasil</a> {% endcomment %}
+    <button id="simpanButton" class="lihathasil" >Simpan Presensi</button>
+</div>
+<script>
+    // Ambil semua baris dari tabel siswa
+    const rows = document.querySelectorAll('#tabelsiswa tbody tr');
+
+    rows.forEach(row => {
+        // Ambil NISN dari baris
+        const nisn = row.querySelector('td:nth-child(2)').textContent; // Ambil NISN dari kolom kedua
+
+        row.addEventListener('click', () => {
+            // Pindahkan baris ke tabel terpilih
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = row.innerHTML; // Salin isi baris
+            newRow.setAttribute('data-nisn', nisn); // Tambahkan atribut data-nisn
+
+            // Tambahkan baris baru ke tabel terpilih
+            document.querySelector('#tabelterpilih tbody').appendChild(newRow);
+
+            // Hapus baris dari tabel siswa
+            row.remove();
+        });
+    });
+
+    // Event listener untuk tombol simpan
+    document.getElementById('simpanButton').addEventListener('click', () => {
+        const terpilihRows = document.querySelectorAll('#tabelterpilih tbody tr');
+        const presensiData = [];
+
+        terpilihRows.forEach(row => {
+            const nisn = row.getAttribute('data-nisn'); // Ambil NISN dari atribut data-nisn
+            const tanggal = new Date().toISOString().split('T')[0]; // Ambil tanggal saat ini
+            presensiData.push({ nisn: nisn, tanggal: tanggal });
+        });
+
+        // Kirim data ke server
+        fetch('/tambah-presensi/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}' // Pastikan CSRF token disertakan
+            },
+            body: JSON.stringify(presensiData)
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Success:', data);
+            alert('Presensi berhasil disimpan!');
+        })
+        .catch((error) => {
+            console.error('Error:', error);
+            alert('Terjadi kesalahan saat menyimpan presensi.');
+        });
+    });
+</script>
+{% endblock isi %}

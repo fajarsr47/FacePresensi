@@ -1,0 +1,28 @@
+{% extends "presensi/base.html" %}
+
+{% block isi %}
+<div class="kamera">
+    <video id="videoElement" autoplay playsinline></video>
+    <canvas id="canvasElement" style="display: none;"></canvas>
+</div>
+<div class="hasilsementara">
+    <div class="sementara">
+        <table class="tabel-hasil-sementara">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>NISN</th>
+                    <th>Nama</th>
+                    <th>Kelas</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+    
+    {% comment %} <button type="submit" class="lihathasil">lihat hasil</button> {% endcomment %}
+    {% comment %} <button onclick="startCameraDetection()" class="lihathasil">Mulai Deteksi</button> {% endcomment %}
+    <a href="{% url "testhasil" %}" class="lihathasil">Lihat Hasil</a>
+</div>
+{% endblock isi %}

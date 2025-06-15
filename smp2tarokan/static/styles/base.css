@@ -1,0 +1,369 @@
+/* ... (CSS Anda dari respons sebelumnya, dengan modifikasi berikut) ... */
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter-Regular", sans-serif;
+  overflow-x: hidden;
+  background: #FFFFFF;
+}
+
+.back {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  position: relative;
+}
+
+.sidebar {
+  /* display: flex; */
+  /* width: 326px; */
+  /* padding: 10px; */
+  /* flex-direction: column; */
+  /* align-items: center; */
+  /* gap: 10px; */
+  flex-shrink: 0;
+  align-self: stretch;
+
+
+  width: 260px;
+  background: #FFFFFF;
+  /* box-shadow: 2px 0 5px rgba(0,0,0,0.1); */
+  transition: width 0.3s ease;
+  display: flex; /* Menggunakan flexbox untuk sidebar */
+  flex-direction: column; /* Item di sidebar disusun vertikal */
+  height: 100%;
+  box-sizing: border-box;
+  /* border-radius: 0 20px 20px 0; Dihapus jika tidak lagi relevan */
+}
+
+.sidebar-content {
+  flex-grow: 1; /* Membuat konten ini mengambil ruang sebanyak mungkin, mendorong tombol toggle ke bawah */
+  overflow-y: auto; /* Jika konten nav sangat panjang */
+  padding: 10px; /* Padding untuk konten internal */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+.sidebar.collapsed {
+  width: 80px;
+}
+
+.sidebar.collapsed .nav-text {
+  display: none;
+}
+
+.sidebar.collapsed .toplogo img {
+  width: 50px;
+  height: auto;
+}
+
+/* Tombol Toggle Sidebar di dalam Sidebar */
+.sidebar-toggle-area {
+  padding: 10px; /* Padding di sekitar tombol */
+  /* border-top: 1px solid #eee; Garis pemisah tipis */
+  flex-shrink: 0; /* Agar tidak mengecil */
+}
+
+.toggle-sidebar-btn-desktop {
+  background: none; /* Atau #f8f9fa jika ingin sedikit background */
+  border: 1px solid #D8ECFF; /* Atau 1px solid #ddd */
+  font-size: 16px;
+  color: #333;
+  cursor: pointer;
+  padding: 10px;
+  display: flex; /* Menggunakan flex untuk menyusun ikon dan teks */
+  align-items: center;
+  justify-content: flex-start; /* Konten mulai dari kiri */
+  width: 100%; /* Tombol mengambil lebar penuh area-nya */
+  border-radius: 6px;
+  gap: 10px; /* Jarak antara ikon dan teks */
+}
+
+.toggle-sidebar-btn-desktop:hover {
+  background-color: #D8ECFF;
+}
+
+/* .toggle-sidebar-btn-desktop .fa-chevron-right { */
+  /* Style untuk ikon saat sidebar diciutkan (menunjuk ke kanan untuk 'expand') */
+/* } */
+
+.sidebar.collapsed .toggle-sidebar-btn-desktop .fa-chevron-left {
+  /* Sembunyikan panah kiri saat diciutkan */
+  display: none;
+}
+.sidebar:not(.collapsed) .toggle-sidebar-btn-desktop .fa-chevron-right {
+  /* Sembunyikan panah kanan saat tidak diciutkan */
+  display: none;
+}
+
+
+.toplogo {
+  padding: 10px 0; /* Sesuaikan padding jika perlu */
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-bottom: 10px; /* Mengurangi margin bawah */
+}
+
+.logo-smp-2-tarokan-2 {
+  height: 80px; /* Ukuran logo disesuaikan */
+  width: auto;
+  object-fit: contain;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px; /* Jarak antar item navigasi */
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px; /* Padding disesuaikan */
+  gap: 12px; /* Jarak ikon dan teks disesuaikan */
+  text-decoration: none;
+  color: #333;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-size: 15px; /* Ukuran font nav item */
+}
+
+.sidebar-nav a:hover {
+  background-color: #D8ECFF;
+  color: #2989FF;
+}
+
+.sidebar-nav a.tombol-aktif {
+  background: #2989FF;
+  color: white;
+}
+
+.sidebar-nav a.tombol-aktif:hover {
+  background: #1c74e6;
+}
+
+.sidebar-nav #icons {
+  width: 20px; /* Ukuran ikon disesuaikan */
+  height: 20px;
+  flex-shrink: 0;
+}
+
+
+.samping {
+  flex-grow: 1; /* Mengambil sisa ruang horizontal */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  transition: margin-left 0.3s ease, width 0.3s ease;
+  overflow-y: auto; /* Jika konten samping butuh scroll */
+}
+
+.topbar {
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between; /* Agar toptitle di kiri dan topbar-right di kanan */
+  align-self: stretch;
+  flex-shrink: 0;
+  min-height: 70px; /* Tinggi minimum topbar */
+  width: 100%;
+  position: relative;
+  padding: 10px 20px;
+  border-radius: 15px;
+  /* box-shadow: 0 2px 5px rgba(0,0,0,0.1); */
+  box-sizing: border-box;
+}
+
+.toptitle {
+  padding: 0;
+  display: flex; /* Menggunakan flex untuk menyusun logo dan teks judul */
+  flex-direction: row; /* Default, tapi eksplisit lebih baik */
+  align-items: center; /* Agar logo dan teks judul sejajar vertikal */
+  gap: 10px; /* Jarak antara logo mobile dan teks judul */
+  /* flex-grow: 1; /* Biarkan space-between pada topbar yang mengatur jika ada elemen lain */
+  /* justify-content: flex-start; /* Default */
+}
+
+.topbar-mobile-logo {
+  display: none; /* Sembunyikan secara default (di desktop) */
+  height: 35px;  /* Sesuaikan ukuran logo untuk topbar mobile */
+  width: auto;
+  object-fit: contain;
+}
+
+.title-text-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Teks rata kiri */
+  /* Tidak perlu gap di sini jika sudah ada di .toptitle untuk logo */
+}
+
+.title {
+  color: #000000;
+  font-family: "Inter-Bold", sans-serif;
+  font-size: 28px; /* Ukuran desktop */
+  font-weight: 700;
+  line-height: 1.2; /* Menyesuaikan line-height agar tidak terlalu jauh jika nama sekolah panjang */
+}
+
+.smpn-2-tarokan {
+  color: var(--shark-500, #697a8e);
+  font-family: "Inter-Medium", sans-serif;
+  font-size: 16px; /* Ukuran desktop */
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Tombol Menu Mobile di Topbar Kanan */
+.topbar-right {
+  display: none; /* Hanya tampil di mobile */
+}
+
+.mobile-menu-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+  padding: 10px;
+  /* display: block; Akan diatur oleh media query */
+}
+
+/* Dropdown Menu Mobile */
+.mobile-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 65px; /* Sesuaikan dengan tinggi topbar + sedikit jarak */
+  right: 10px; /* Posisi dari kanan */
+  left: auto; /* Hapus posisi dari kiri */
+  width: 250px; /* Lebar dropdown */
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+  padding: 10px 0;
+}
+
+.mobile-dropdown-menu a {
+  display: block;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+}
+
+.mobile-dropdown-menu a:hover {
+  background-color: #f0f0f0;
+}
+
+.mobile-dropdown-menu.show {
+  display: block;
+}
+
+.isi{
+  width: 100%;
+  flex-grow: 1; /* Agar .isi mengambil sisa tinggi di .samping */
+  display: flex; /* Jika di dalamnya ada elemen yang perlu di-flex */
+  /* background: red; */
+  overflow-y: auto;
+}
+
+
+/* Media Queries untuk Responsivitas */
+
+/* Tampilan Tablet dan Desktop Kecil (misalnya >= 768px) */
+@media (min-width: 768px) {
+  .sidebar {
+      display: flex !important; /* Paksa tampil di desktop */
+  }
+  .toggle-sidebar-btn-desktop {
+      display: flex !important; /* Pastikan tombol toggle desktop terlihat */
+  }
+  .topbar-right {
+      display: none !important; /* Sembunyikan tombol menu mobile di desktop */
+  }
+  .mobile-dropdown-menu {
+      display: none !important;
+  }
+  .topbar-mobile-logo {
+    display: none !important; /* Pastikan logo mobile tersembunyi di desktop */
+  }
+
+  .toptitle {
+      gap: 0; /* Tidak perlu gap jika logo mobile tidak ada */
+  }
+  .title {
+      font-size: 32px; /* Ukuran font title desktop */
+  }
+  .smpn-2-tarokan {
+      font-size: 18px; /* Ukuran font sekolah desktop */
+  }
+}
+
+/* Tampilan Mobile (misalnya < 768px) */
+@media (max-width: 767.98px) {
+  .back {
+      flex-direction: column;
+      padding: 5px; /* Atau 0 jika tidak ingin ada padding di body mobile */
+  }
+  .sidebar {
+      display: none !important; /* Sembunyikan sidebar di mobile */
+  }
+  .samping {
+      width: 100%;
+      margin-left: 0 !important;
+      padding: 5px 0 0 0; /* Sesuaikan padding konten utama mobile */
+  }
+  .topbar {
+      border-radius: 10px;
+      min-height: 60px;
+      padding: 5px 15px; /* Padding topbar mobile */
+  }
+  .toggle-sidebar-btn-desktop {
+      display: none !important; /* Sembunyikan tombol toggle desktop di mobile */
+  }
+  .topbar-right {
+      display: block !important; /* Tampilkan tombol menu mobile (container) di mobile */
+  }
+  .mobile-menu-btn {
+      display: block; /* Tampilkan tombol di dalam container */
+  }
+  /* .toptitle { */
+      /* Biarkan flexbox di topbar mengatur perataan */
+  /* } */
+  .topbar-mobile-logo {
+      display: block !important; /* Tampilkan logo mobile */
+  }
+
+  /* .toptitle { */
+      /* align-items: center; sudah di set di atas */
+      /* gap: 8px; /* Jarak antara logo dan teks di mobile, bisa disesuaikan */
+  /* } */
+
+  .title {
+      font-size: 16px; /* Perkecil font title di mobile */
+  }
+  .smpn-2-tarokan {
+      font-size: 10px; /* Perkecil font nama sekolah di mobile */
+  }
+  .mobile-dropdown-menu {
+      top: 60px; /* Sesuaikan dengan tinggi topbar mobile */
+      right: 5px; /* Posisi dari kanan untuk mobile */
+      width: calc(100% - 10px); /* Lebar dropdown agar tidak terlalu lebar di mobile */
+      max-width: 300px; /* Batas maksimal lebar dropdown */
+  }
+}
