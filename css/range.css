@@ -1,0 +1,116 @@
+/* Konten */
+
+.inti{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.kategori{
+    height: 55px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    border-radius: 20px;
+    background: #D8ECFF;
+    margin: 0px 0px 15px 0px;
+}
+
+.range{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-left:10px ;
+    /* background: red; */
+    /* height: 90%; */
+    width: 80%;
+}
+
+.filter{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    /* justify-content: center; */
+    gap: 10px;
+    /* margin-left:10px ; */
+    /* background: red; */
+    /* height: 90%; */
+    /* width: 80%; */
+}
+
+/* .filter-dalam{
+    width: 180px;
+} */
+
+.inrange{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    /* background: green; */
+    /* margin-left:10px ; */
+}
+
+
+.export{
+    /* background: green; */
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    margin-right: 15px;
+    height: 100%;
+    width: 150px;
+}
+
+.daftarsiswa{
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    background: #D8ECFF;
+    padding: 0px 20px 0px 20px;
+    overflow-y: scroll;
+
+    /* scrollbar-width: none;  */
+    /* Firefox */
+    /* -ms-overflow-style: none;  */
+    /* Internet Explorer dan Edge */
+  }
+
+
+  /* Chrome, Safari dan Opera */
+  .daftarsiswa::-webkit-scrollbar {
+    display: none; 
+  }
+
+
+
+  /* TABEL */
+  .tabel-daftar {
+      width: 100%;
+      border-collapse: collapse;
+      /* background-color: #e6f2ff; */
+      border-radius: 10px;
+      overflow: hidden;
+  }
+  
+  .tabel-daftar thead tr th {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid black;
+      font-weight: bold;
+      color: black;
+      position: sticky;
+      top: 0;
+      /* border-bottom: 1px solid #b3d9ff; */
+  }
+
+    .tabel-daftar tbody tr td {
+        padding: 12px;
+        text-align: left;
+        /* color: red; */ 
+        /* border-bottom: 1px solid #b3d9ff; */
+    }

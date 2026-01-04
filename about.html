@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Siswa</title>
+    <link rel="icon" href="icons/logo.png" type="image/icon type" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/daftar.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="back">
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+          <div class="toplogo">
+            <img
+              class="logo-smp-2-tarokan-2"
+              src="icons/logo.png"
+              alt="Logo SMPN 2 Tarokan"
+            />
+          </div>
+          <nav class="sidebar-nav">
+            <a href="index.html">
+              <img id="icons" src="icons/daftarsiswa.png" alt="siswa" />
+              <span class="nav-text">Daftar Siswa</span>
+            </a>
+            <a href="presensi.html">
+              <img id="icons" src="icons/presensi.png" alt="presensi" />
+              <span class="nav-text">Presensi Siswa</span>
+            </a>
+            <a href="rekap.html">
+              <img id="icons" src="icons/rekap.png" alt="rekap" />
+              <span class="nav-text">Rekap Presensi</span>
+            </a>
+          </nav>
+        </div>
+        <div class="sidebar-toggle-area">
+          <a href="about.html" class="toggle-sidebar-btn-desktop-aktif">
+            <img id="icons" src="icons/rekap.png" alt="rekap" />
+            <span class="nav-text">About This Project</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="samping" id="mainContent">
+        <div class="topbar">
+          <div class="toptitle">
+            <img
+              src="icons/logo.png"
+              alt="Logo"
+              class="topbar-mobile-logo"
+            />
+            <div class="title-text-container">
+              <div class="title">Tentang Project Ini</div>
+              <div class="smpn-2-tarokan">Presensi Face Recognition</div>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <button id="mobileMenuBtn" class="mobile-menu-btn">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+        <div class="isi">
+          <div class="daftarsiswa">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-dropdown-menu" id="mobileDropdown">
+      <a href="index.html">Daftar Siswa</a>
+      <a href="presensi.html">Presensi Siswa</a>
+      <a href="rekap.html">Rekap Presensi</a>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/data-dummy.js"></script>
+    <script src="js/daftar-statis.js"></script>
+  </body>
+</html>

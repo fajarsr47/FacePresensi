@@ -1,0 +1,88 @@
+
+.tanggal{
+  width: 20%;
+  height: 100%;
+  border-radius: 20px;
+  background: #D8ECFF;
+  padding: 0px 20px 0px 20px;
+  overflow-y: scroll;
+  margin-right: 1%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tanggal::-webkit-scrollbar {
+  display: none; 
+}
+
+.tanggal p{
+  font-weight: bold;
+}
+
+.tanggal a{
+  margin-top: 5px;
+  color: black;
+  text-decoration: none;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.tanggal a:hover{
+  color: white;
+  background-color: #b3d9ff;
+  transform: scale(1.005);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.daftarsiswa{
+    width: 80%;
+    height: 100%;
+    border-radius: 20px;
+    background: #D8ECFF;
+    padding: 0px 20px 0px 20px;
+    overflow-y: scroll;
+
+    /* scrollbar-width: none;  */
+    /* Firefox */
+    /* -ms-overflow-style: none;  */
+    /* Internet Explorer dan Edge */
+    
+  }
+
+
+  /* Chrome, Safari dan Opera */
+  .daftarsiswa::-webkit-scrollbar {
+    display: none; 
+  } 
+
+.tabel-rekap {
+    width: 100%;
+    border-collapse: collapse;
+    /* background-color: #e6f2ff; */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+  .tabel-rekap thead tr th {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid black;
+    font-weight: bold;
+    color: black;
+    position: sticky;
+    top: 0;
+    /* border-bottom: 1px solid #b3d9ff; */
+}
+
+.tabel-rekap tbody tr td {
+    padding: 12px;
+    text-align: left;
+    /* border-bottom: 1px solid #b3d9ff; */
+}
+
+#tabel-hover:hover {
+    background-color: #b3d9ff;
+    transform: scale(1.005);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
